@@ -1,4 +1,8 @@
-
 CACHE MANIFEST
-# ultra-root-v1
+# ultra-root-v2
+
+CACHE:
 index.html
+
+NETWORK:
+*
