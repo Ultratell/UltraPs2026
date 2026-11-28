@@ -1,20 +1,12 @@
 CACHE MANIFEST
-# 2026-11-28-v2
+# ultra-root-v4
 
 CACHE:
-style.css
-1150_1202.js
-1250_13.js
-1302_1352.js
-1400.js
-1402.js
-exploit10.js
-exploit7_9.js
-exploit6.js
-exploit5.js
 index.html
-payload.bin
+exploit10.js
 worker.js
+rpc_worker.js
+payload.bin
 
 NETWORK:
 *
