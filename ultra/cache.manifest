@@ -1,11 +1,18 @@
 CACHE MANIFEST
-# ultra-clean-v2
+# ultra-multi-fw-v3
 
 CACHE:
 index.html
 worker.js
 payload.bin
+../g2all/rpc_worker.js
+../g2all/exploit7_9.js
 ../g2all/exploit10.js
+../g2all/1150_1202.js
+../g2all/1250_13.js
+../g2all/1302_1352.js
+../g2all/1400.js
+../g2all/1402.js
 
 NETWORK:
 *
