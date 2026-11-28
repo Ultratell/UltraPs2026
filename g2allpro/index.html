@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الترا لخدمات الموبايل - تعديل 9.00 - 14.02</title>
+<title>الترا لخدمات الموبايل - تعديل PS4</title>
 <style>
   * {
     box-sizing: border-box;
@@ -42,7 +42,6 @@
     font-weight: 800;
     color: #ffffff;
     margin-bottom: 6px;
-    letter-spacing: 0.5px;
   }
   .exploit-subtitle {
     font-size: 16px;
@@ -53,7 +52,7 @@
   .status-box {
     padding: 22px;
     border-color: #60a5fa;
-    background: rgba(7, 25, 82, 0.8);
+    background: rgba(7, 25, 82, 0.85);
   }
   #msgs {
     font-size: 22px;
@@ -62,10 +61,17 @@
     direction: ltr;
     min-height: 32px;
   }
-  #fw-info {
+  #progress {
     font-size: 14px;
-    color: #bae6fd;
+    color: #93c5fd;
     margin-top: 8px;
+    direction: ltr;
+    min-height: 20px;
+  }
+  #fw-info {
+    font-size: 13px;
+    color: #bae6fd;
+    margin-top: 6px;
     direction: ltr;
   }
   .progress-wrap {
@@ -73,7 +79,7 @@
     background: rgba(255, 255, 255, 0.15);
     border-radius: 10px;
     height: 10px;
-    margin-top: 14px;
+    margin-top: 12px;
     overflow: hidden;
     display: none;
   }
@@ -113,11 +119,11 @@
   }
   .retry-btn {
     display: none;
-    margin: 12px auto 0;
+    margin: 14px auto 0;
     background: #2563eb;
     color: #fff;
     border: 1px solid #93c5fd;
-    padding: 8px 20px;
+    padding: 8px 22px;
     border-radius: 8px;
     font-size: 15px;
     font-weight: bold;
@@ -131,17 +137,18 @@
   <!-- الهيدر -->
   <div class="box">
     <div class="shop-title">الترا لخدمات الموبايل</div>
-    <div class="exploit-subtitle">Ultra Auto Exploit GoldHEN • PS4 5.05 &amp; 6.72 &amp; (7.XX - 14.02) FW</div>
+    <div class="exploit-subtitle">Ultra Auto Exploit GoldHEN • PS4 6.00 - 11.02 FW</div>
   </div>
 
   <!-- حالة الثغرة -->
   <div class="box status-box">
-    <div id="msgs">[*] جاري تهيئة الذاكرة وتحضير التعديل...</div>
+    <div id="msgs">[*] جاري تحضير التعديل...</div>
+    <div id="progress">Initializing...</div>
     <div id="fw-info">Detecting PS4 Firmware...</div>
     <div class="progress-wrap" id="prog-wrap">
       <div class="progress-bar" id="prog-bar"></div>
     </div>
-    <button class="retry-btn" id="retry-btn" onclick="location.reload()">إعادة المحاولة الآن</button>
+    <button class="retry-btn" id="retry-btn" onclick="location.reload()">إعادة المحاولة</button>
   </div>
 
   <!-- معلومات المحل -->
@@ -157,6 +164,7 @@
   </div>
 </div>
 
+<script src="exploit10.js"></script>
 <script>
   const msgEl = document.getElementById("msgs");
   const fwEl = document.getElementById("fw-info");
@@ -170,11 +178,14 @@
   const fwVersion = fwMatch ? fwMatch[1] : "Unknown";
   fwEl.textContent = "System Firmware: " + fwVersion;
 
+  let isCaching = false;
+
   // إدارة الكاش الأوفلاين
   if (window.applicationCache) {
     window.applicationCache.addEventListener("downloading", function() {
+      isCaching = true;
       progWrap.style.display = "block";
-      msgEl.textContent = "[*] جاري حفظ ملفات الأوفلاين على الجهاز...";
+      msgEl.textContent = "[*] جاري حفظ ملفات الأوفلاين...";
     }, false);
 
     window.applicationCache.addEventListener("progress", function(e) {
@@ -186,54 +197,38 @@
     }, false);
 
     window.applicationCache.addEventListener("cached", function() {
-      msgEl.textContent = "[+] تم حفظ الكاش بنجاح! أعد فتح الصفحة الآن.";
+      msgEl.textContent = "[+] تم حفظ الكاش! جاري التشغيل...";
       progBar.style.width = "100%";
-      setTimeout(() => location.reload(), 1500);
+      setTimeout(() => location.reload(), 1200);
     }, false);
 
     window.applicationCache.addEventListener("updateready", function() {
       window.applicationCache.swapCache();
       msgEl.textContent = "[+] تم تحديث الملفات! جاري إعادة التحميل...";
-      setTimeout(() => location.reload(), 1200);
+      setTimeout(() => location.reload(), 1000);
     }, false);
   }
 
-  // تفريغ أولي للذاكرة قبل تشغيل الثغرة لتقليل خطأ double free
-  function stabilizeHeap() {
-    let dummy = [];
-    for (let i = 0; i < 64; i++) {
-      dummy.push(new ArrayBuffer(0x10000));
-    }
-    dummy = null;
-  }
+  // تشغيل دالة الثغرة الرئيسية doJb()
+  function startExploit() {
+    if (isCaching) return;
 
-  // تحميل سكربت الثغرة بتأخير محسوب لاستقرار المتصفح
-  function loadExploit() {
-    stabilizeHeap();
-    msgEl.textContent = "[*] Jailbreaking... يرجى الانتظار";
+    // فرض استخدام سلسلة lapse المستقرة
+    try { localStorage.setItem("exploitChain", "lapse"); } catch (_) {}
 
-    const script = document.createElement("script");
-    script.src = "exploit10.js";
-    script.onerror = function() {
-      msgEl.textContent = "[-] خطأ في تحميل ملف exploit10.js";
-      retryBtn.style.display = "inline-block";
-    };
-    document.body.appendChild(script);
-  }
-
-  // مراقبة رسائل الفشل وعرض زر إعادة المحاولة
-  const observer = new MutationObserver(function() {
-    const txt = msgEl.textContent || "";
-    if (txt.includes("failed") || txt.includes("Failed")) {
+    if (typeof window.doJb === "function") {
+      window.doJb().catch(function(err) {
+        retryBtn.style.display = "inline-block";
+      });
+    } else {
+      msgEl.textContent = "[-] خطأ: لم يتم العثور على doJb";
       retryBtn.style.display = "inline-block";
     }
+  }
+
+  window.addEventListener("load", function() {
+    setTimeout(startExploit, 800);
   });
-  observer.observe(msgEl, { childList: true, characterData: true, subtree: true });
-
-  // تشغيل الثغرة بعد استقرار الواجهة بـ 1.2 ثانية
-  window.onload = function() {
-    setTimeout(loadExploit, 1200);
-  };
 </script>
 
 </body>
