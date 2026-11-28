@@ -1,6 +1,7 @@
-CACHE MANIFEST 
+CACHE MANIFEST
+# 2026-11-28-v2
 
-CACHE: 
+CACHE:
 style.css
 1150_1202.js
 1250_13.js
@@ -13,13 +14,7 @@ exploit6.js
 exploit5.js
 index.html
 payload.bin
-rpc_worker.js
 worker.js
 
-NETWORK: 
-* 
-
-SETTINGS:  
-prefer-online:  
-
-# 2026-11-26 12:00:00
+NETWORK:
+*
