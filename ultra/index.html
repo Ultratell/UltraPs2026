@@ -137,7 +137,7 @@
   <!-- الهيدر -->
   <div class="box">
     <div class="shop-title">الترا لخدمات الموبايل</div>
-    <div class="exploit-subtitle">Ultra Auto Exploit GoldHEN • PS4 6.00 - 11.02 FW</div>
+    <div class="exploit-subtitle">Ultra Auto Exploit GoldHEN • PS4 9.00 - 14.02 FW</div>
   </div>
 
   <!-- حالة الثغرة -->
@@ -189,10 +189,7 @@
     }
     return origFetch.apply(this, arguments);
   };
-</script>
 
-<script src="../g2all/exploit10.js"></script>
-<script>
   const msgEl = document.getElementById("msgs");
   const fwEl = document.getElementById("fw-info");
   const progWrap = document.getElementById("prog-wrap");
@@ -203,6 +200,19 @@
   const fwMatch = ua.match(/PlayStation 4\/([0-9]+\.[0-9]+)/);
   const fwVersion = fwMatch ? fwMatch[1] : "Unknown";
   fwEl.textContent = "System Firmware: " + fwVersion;
+
+  function getExploitScript(fw) {
+    const num = parseFloat(fw);
+    if (isNaN(num)) return "../g2all/exploit10.js";
+    if (num >= 7.00 && num <= 9.60) return "../g2all/exploit7_9.js";
+    if (num >= 10.00 && num <= 11.00) return "../g2all/exploit10.js";
+    if (num >= 11.50 && num <= 12.02) return "../g2all/1150_1202.js";
+    if (num >= 12.50 && num <= 13.00) return "../g2all/1250_13.js";
+    if (num >= 13.02 && num <= 13.52) return "../g2all/1302_1352.js";
+    if (num === 14.00) return "../g2all/1400.js";
+    if (num === 14.02) return "../g2all/1402.js";
+    return "../g2all/exploit10.js";
+  }
 
   let isCaching = false;
 
@@ -238,14 +248,26 @@
     if (isCaching) return;
     try { localStorage.setItem("exploitChain", "lapse"); } catch (_) {}
 
-    if (typeof window.doJb === "function") {
-      window.doJb().catch(function() {
+    const scriptPath = getExploitScript(fwVersion);
+    msgEl.textContent = "[*] تحميل ملف التعديل للإصدار " + fwVersion + "...";
+
+    const s = document.createElement("script");
+    s.src = scriptPath;
+    s.onload = function() {
+      if (typeof window.doJb === "function") {
+        window.doJb().catch(function() {
+          retryBtn.style.display = "inline-block";
+        });
+      } else {
+        msgEl.textContent = "[-] خطأ: لم يتم العثور على doJb";
         retryBtn.style.display = "inline-block";
-      });
-    } else {
-      msgEl.textContent = "[-] خطأ: لم يتم العثور على doJb";
+      }
+    };
+    s.onerror = function() {
+      msgEl.textContent = "[-] فشل تحميل ملف الاستغلال: " + scriptPath;
       retryBtn.style.display = "inline-block";
-    }
+    };
+    document.body.appendChild(s);
   }
 
   window.addEventListener("load", function() {
