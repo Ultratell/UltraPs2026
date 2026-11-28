@@ -1,1 +1,12 @@
 
+CACHE MANIFEST
+# ultra-clean-v1
+
+CACHE:
+index.html
+worker.js
+../g2all/exploit10.js
+../g2all/payload.bin
+
+NETWORK:
+*
