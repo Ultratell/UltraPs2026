@@ -1,11 +1,10 @@
 CACHE MANIFEST
-# ultra-root-v4
+# ultra-root-v5
 
 CACHE:
 index.html
 exploit10.js
 worker.js
-rpc_worker.js
 payload.bin
 
 NETWORK:
