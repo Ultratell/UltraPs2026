@@ -143,7 +143,7 @@
   <!-- حالة الثغرة -->
   <div class="box status-box">
     <div id="msgs">[*] جاري تحضير التعديل...</div>
-    <div id="progress">Initializing...</div>
+    <div id="progress">Initializing Offline Cache...</div>
     <div id="fw-info">Detecting PS4 Firmware...</div>
     <div class="progress-wrap" id="prog-wrap">
       <div class="progress-bar" id="prog-bar"></div>
@@ -164,6 +164,36 @@
   </div>
 </div>
 
+<script>
+  // جسر توافق الأوفلاين: يحول fetch المحلي إلى XHR ليقرأ من الكاش بدون إنترنت
+  const origFetch = window.fetch;
+  window.fetch = function(url, opts) {
+    if (typeof url === "string" && !url.startsWith("http")) {
+      return new Promise(function(resolve, reject) {
+        const xhr = new XMLHttpRequest();
+        xhr.open("GET", url, true);
+        xhr.responseType = "arraybuffer";
+        xhr.onload = function() {
+          if (xhr.status === 200 || xhr.status === 0) {
+            resolve({
+              ok: true,
+              status: 200,
+              arrayBuffer: () => Promise.resolve(xhr.response)
+            });
+          } else {
+            reject(new Error("Offline XHR failed: " + xhr.status));
+          }
+        };
+        xhr.onerror = function() {
+          reject(new Error("Offline XHR network error"));
+        };
+        xhr.send();
+      });
+    }
+    return origFetch.apply(this, arguments);
+  };
+</script>
+
 <script src="exploit10.js"></script>
 <script>
   const msgEl = document.getElementById("msgs");
@@ -172,7 +202,6 @@
   const progBar = document.getElementById("prog-bar");
   const retryBtn = document.getElementById("retry-btn");
 
-  // اكتشاف إصدار النظام
   const ua = navigator.userAgent;
   const fwMatch = ua.match(/PlayStation 4\/([0-9]+\.[0-9]+)/);
   const fwVersion = fwMatch ? fwMatch[1] : "Unknown";
@@ -180,7 +209,6 @@
 
   let isCaching = false;
 
-  // إدارة الكاش الأوفلاين
   if (window.applicationCache) {
     window.applicationCache.addEventListener("downloading", function() {
       isCaching = true;
@@ -197,27 +225,24 @@
     }, false);
 
     window.applicationCache.addEventListener("cached", function() {
-      msgEl.textContent = "[+] تم حفظ الكاش! جاري التشغيل...";
+      msgEl.textContent = "[+] تم حفظ الكاش بالكامل! جاري التشغيل...";
       progBar.style.width = "100%";
       setTimeout(() => location.reload(), 1200);
     }, false);
 
     window.applicationCache.addEventListener("updateready", function() {
       window.applicationCache.swapCache();
-      msgEl.textContent = "[+] تم تحديث الملفات! جاري إعادة التحميل...";
+      msgEl.textContent = "[+] تم تحديث الكاش! جاري إعادة التحميل...";
       setTimeout(() => location.reload(), 1000);
     }, false);
   }
 
-  // تشغيل دالة الثغرة الرئيسية doJb()
   function startExploit() {
     if (isCaching) return;
-
-    // فرض استخدام سلسلة lapse المستقرة
     try { localStorage.setItem("exploitChain", "lapse"); } catch (_) {}
 
     if (typeof window.doJb === "function") {
-      window.doJb().catch(function(err) {
+      window.doJb().catch(function() {
         retryBtn.style.display = "inline-block";
       });
     } else {
