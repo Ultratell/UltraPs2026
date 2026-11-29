@@ -203,15 +203,15 @@
 
   function getExploitScript(fw) {
     const num = parseFloat(fw);
-    if (isNaN(num)) return "../g2all/exploit10.js";
-    if (num >= 7.00 && num <= 9.60) return "../g2all/exploit7_9.js";
-    if (num >= 10.00 && num <= 11.00) return "../g2all/exploit10.js";
-    if (num >= 11.50 && num <= 12.02) return "../g2all/1150_1202.js";
-    if (num >= 12.50 && num <= 13.00) return "../g2all/1250_13.js";
-    if (num >= 13.02 && num <= 13.52) return "../g2all/1302_1352.js";
-    if (num === 14.00) return "../g2all/1400.js";
-    if (num === 14.02) return "../g2all/1402.js";
-    return "../g2all/exploit10.js";
+    if (isNaN(num)) return "../g2allpro/exploit10.js";
+    if (num >= 7.00 && num <= 9.60) return "../g2allpro/exploit7_9.js";
+    if (num >= 10.00 && num <= 11.00) return "../g2allpro/exploit10.js";
+    if (num >= 11.50 && num <= 12.02) return "../g2allpro/1150_1202.js";
+    if (num >= 12.50 && num <= 13.00) return "../g2allpro/1250_13.js";
+    if (num >= 13.02 && num <= 13.52) return "../g2allpro/1302_1352.js";
+    if (num === 14.00) return "../g2allpro/1400.js";
+    if (num === 14.02) return "../g2allpro/1402.js";
+    return "../g2allpro/exploit10.js";
   }
 
   let isCaching = false;
