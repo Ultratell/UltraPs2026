@@ -386,7 +386,39 @@
       }
     })();
   </script>
+(function() {
+  var reloading = false;
+  function triggerAutoReload() {
+    if (reloading) return;
+    reloading = true;
+    var box = document.createElement("div");
+    box.style.cssText = "position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#ffd400;color:#000;padding:10px 22px;border-radius:8px;font-weight:bold;font-size:18px;z-index:9999;";
+    box.innerText = "فشل التفعيل، جاري تحديث الصفحة تلقائياً...";
+    document.body.appendChild(box);
+    setTimeout(function() {
+      location.reload();
+    }, 2000);
+  }
 
+  setInterval(function() {
+    if (reloading) return;
+    var text = document.body ? document.body.innerText : "";
+    if (text.indexOf("Failed:") !== -1 || text.indexOf("double free") !== -1) {
+      triggerAutoReload();
+    }
+  }, 500);
+
+  var origAlert = window.alert;
+  window.alert = function(msg) {
+    if (msg && String(msg).indexOf("Failed") !== -1) {
+      triggerAutoReload();
+      return;
+    }
+    if (origAlert) origAlert(msg);
+  };
+})();
+</script>
+  
 </body>
 </html>
 
