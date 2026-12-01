@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" manifest="cache.manifest">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -227,6 +227,7 @@
       <div id="actionMsg" class="action-msg">
         اضغط على زر GoldHen لتفعيل التعديل، أو اختر إصدارك يدوياً من الأسفل.
       </div>
+      <div id="msgs" class="action-msg" style="color:#facc15; margin-top:6px;"></div>
     </div>
 
     <div class="section-title">الإصدارات المدعومة (9.00 - 14.02)</div>
@@ -250,6 +251,55 @@
   <script>
     var currentFwKey = "";
     var isRunning = false;
+
+    window.onerror = function (msg, url, line) {
+      isRunning = false;
+      var fileName = url ? url.split("/").pop() : "";
+      document.getElementById("actionMsg").innerHTML =
+        "<span style='color:#f87171;'>خطأ (" + fileName + ":" + line + "): " + msg + "</span>";
+      return false;
+    };
+
+    (function () {
+      var origFetch = window.fetch;
+      function xhrFetch(url) {
+        return new Promise(function (resolve, reject) {
+          var xhr = new XMLHttpRequest();
+          xhr.open("GET", url, true);
+          xhr.responseType = "arraybuffer";
+          xhr.onload = function () {
+            if (xhr.status === 200 || xhr.status === 0) {
+              var buf = xhr.response;
+              resolve({
+                ok: true,
+                status: 200,
+                arrayBuffer: function () { return Promise.resolve(buf); },
+                text: function () {
+                  var arr = new Uint8Array(buf);
+                  var str = "";
+                  for (var i = 0; i < arr.length; i++) {
+                    str += String.fromCharCode(arr[i]);
+                  }
+                  return Promise.resolve(str);
+                }
+              });
+            } else {
+              reject(new Error("HTTP " + xhr.status + " - " + url));
+            }
+          };
+          xhr.onerror = function () {
+            reject(new Error("فشل جلب الملف من الكاش: " + url));
+          };
+          xhr.send();
+        });
+      }
+      window.fetch = function (url, opts) {
+        if (typeof url === "string" && url.indexOf("http") !== 0) {
+          return xhrFetch(url);
+        }
+        return origFetch ? origFetch(url, opts) : xhrFetch(url);
+      };
+    })();
 
     var fwFiles = {
       "9":    "exploit7_9.js",
@@ -285,9 +335,17 @@
 
       isRunning = true;
       document.getElementById("actionMsg").innerHTML = "جاري تشغيل GoldHen ... يرجى الانتظار.";
+      document.getElementById("msgs").innerHTML = "";
 
       var script = document.createElement("script");
       script.src = fwFiles[currentFwKey];
+      script.onload = function () {
+        if (typeof window.doJb === "function") {
+          window.doJb();
+        } else if (typeof window.runExploit === "function") {
+          window.runExploit();
+        }
+      };
       script.onerror = function () {
         isRunning = false;
         document.getElementById("actionMsg").innerHTML = "تعذّر تحميل الملف: " + fwFiles[currentFwKey];
@@ -331,3 +389,4 @@
 
 </body>
 </html>
+
