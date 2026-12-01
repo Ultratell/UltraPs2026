@@ -1,260 +1,333 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" manifest="cache.manifest">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الترا لخدمات الموبايل - تعديل PS4</title>
-<style>
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  }
-  body {
-    background: linear-gradient(135deg, #071952 0%, #0b2475 50%, #051139 100%);
-    color: #ffffff;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    text-align: center;
-    user-select: none;
-  }
-  .container {
-    width: 100%;
-    max-width: 780px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-  .box {
-    background: rgba(11, 36, 117, 0.55);
-    border: 2px solid #3b82f6;
-    border-radius: 16px;
-    padding: 18px 22px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  }
-  .shop-title {
-    font-size: 28px;
-    font-weight: 800;
-    color: #ffffff;
-    margin-bottom: 6px;
-  }
-  .exploit-subtitle {
-    font-size: 16px;
-    font-weight: 600;
-    color: #93c5fd;
-    direction: ltr;
-  }
-  .status-box {
-    padding: 22px;
-    border-color: #60a5fa;
-    background: rgba(7, 25, 82, 0.85);
-  }
-  #msgs {
-    font-size: 22px;
-    font-weight: 700;
-    color: #ffffff;
-    direction: ltr;
-    min-height: 32px;
-  }
-  #progress {
-    font-size: 14px;
-    color: #93c5fd;
-    margin-top: 8px;
-    direction: ltr;
-    min-height: 20px;
-  }
-  #fw-info {
-    font-size: 13px;
-    color: #bae6fd;
-    margin-top: 6px;
-    direction: ltr;
-  }
-  .progress-wrap {
-    width: 100%;
-    background: rgba(255, 255, 255, 0.15);
-    border-radius: 10px;
-    height: 10px;
-    margin-top: 12px;
-    overflow: hidden;
-    display: none;
-  }
-  .progress-bar {
-    width: 0%;
-    height: 100%;
-    background: #38bdf8;
-    transition: width 0.25s ease;
-  }
-  .contact-pill {
-    display: inline-block;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1.5px solid #93c5fd;
-    border-radius: 50px;
-    padding: 8px 24px;
-    font-size: 19px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    color: #ffffff;
-  }
-  .address {
-    font-size: 16px;
-    font-weight: 600;
-    color: #e0f2fe;
-    margin-bottom: 14px;
-  }
-  .services {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 14px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #bfdbfe;
-    border-top: 1px solid rgba(147, 197, 253, 0.25);
-    padding-top: 12px;
-  }
-  .retry-btn {
-    display: none;
-    margin: 14px auto 0;
-    background: #2563eb;
-    color: #fff;
-    border: 1px solid #93c5fd;
-    padding: 8px 22px;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الترا لخدمات الموبايل - PS4</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #081226;
+      background-image: linear-gradient(160deg, #081226 0%, #0d1f3d 60%, #060e1d 100%);
+      color: #f1f5f9;
+      font-family: Tahoma, Arial, sans-serif;
+      min-height: 100vh;
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background-color: #0f2140;
+      border: 1px solid #1e3a6d;
+      border-top: 4px solid #2589f5;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .shop-name {
+      font-size: 30px;
+      font-weight: bold;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .shop-subtitle {
+      font-size: 15px;
+      color: #60a5fa;
+      margin-bottom: 10px;
+    }
+
+    .shop-address {
+      font-size: 14px;
+      color: #cbd5e1;
+      background-color: #0a172e;
+      display: inline-block;
+      padding: 7px 16px;
+      border-radius: 20px;
+      border: 1px solid #1b345e;
+    }
+
+    .status-bar {
+      background-color: #0c1b36;
+      border: 1px solid #1e3a6d;
+      border-radius: 10px;
+      padding: 12px 18px;
+      margin-bottom: 22px;
+      font-size: 17px;
+    }
+
+    .fw-badge {
+      color: #38bdf8;
+      font-weight: bold;
+      margin-right: 6px;
+    }
+
+    .main-actions {
+      background-color: #0d1d38;
+      border: 1px solid #1e3a6d;
+      border-radius: 12px;
+      padding: 24px 16px;
+      margin-bottom: 24px;
+    }
+
+    .btn-goldhen {
+      display: inline-block;
+      min-width: 300px;
+      padding: 20px 44px;
+      margin: 8px 10px;
+      background-color: #facc15;
+      background-image: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+      color: #081226;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      border: 2px solid #fef08a;
+      border-bottom: 6px solid #a16207;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(250, 204, 21, 0.35);
+      vertical-align: middle;
+    }
+
+    .btn-goldhen:hover,
+    .btn-goldhen:focus {
+      background-image: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.65);
+      outline: none;
+    }
+
+    .btn-goldhen:active {
+      border-bottom-width: 2px;
+      margin-top: 12px;
+    }
+
+    .btn-cache {
+      display: inline-block;
+      min-width: 220px;
+      padding: 18px 26px;
+      margin: 8px 10px;
+      background-color: #132c57;
+      color: #e2e8f0;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 18px;
+      font-weight: bold;
+      text-decoration: none;
+      border: 2px solid #2589f5;
+      border-bottom: 5px solid #144d94;
+      border-radius: 12px;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+
+    .btn-cache:hover,
+    .btn-cache:focus {
+      background-color: #1a3b73;
+      color: #ffffff;
+      border-color: #60a5fa;
+      outline: none;
+    }
+
+    .action-msg {
+      margin-top: 14px;
+      font-size: 15px;
+      color: #93c5fd;
+      min-height: 22px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+
+    .grid {
+      font-size: 0;
+    }
+
+    .fw-btn {
+      display: inline-block;
+      width: 23%;
+      min-width: 175px;
+      margin: 6px;
+      padding: 14px 10px;
+      background-color: #102447;
+      border: 2px solid #1f3f75;
+      border-radius: 10px;
+      color: #cbd5e1;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      vertical-align: top;
+    }
+
+    .fw-btn:hover,
+    .fw-btn:focus {
+      background-color: #163363;
+      border-color: #38bdf8;
+      color: #ffffff;
+      outline: none;
+    }
+
+    .fw-btn.selected {
+      background-color: #163a70;
+      border-color: #facc15;
+      color: #facc15;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.25);
+    }
+
+    .footer {
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px solid #182e54;
+      font-size: 13px;
+      color: #64748b;
+    }
+  </style>
 </head>
 <body>
 
-<div class="container">
-  <!-- الهيدر -->
-  <div class="box">
-    <div class="shop-title">الترا لخدمات الموبايل</div>
-    <div class="exploit-subtitle">Ultra Auto Exploit GoldHEN • PS4 6.00 - 11.02 FW</div>
-  </div>
+  <div class="container">
 
-  <!-- حالة الثغرة -->
-  <div class="box status-box">
-    <div id="msgs">[*] جاري تحضير التعديل...</div>
-    <div id="progress">Initializing Offline Cache...</div>
-    <div id="fw-info">Detecting PS4 Firmware...</div>
-    <div class="progress-wrap" id="prog-wrap">
-      <div class="progress-bar" id="prog-bar"></div>
+    <div class="header">
+      <div class="shop-name">الترا لخدمات الموبايل</div>
+      <div class="shop-subtitle">واجهة تشغيل وتجربة البرامج والألعاب - PS4 (9.00 - 14.02)</div>
+      <div class="shop-address">كوباني - شارع المحطة - شمال صيدلية أوصمان / مقابل شاورما حلب</div>
     </div>
-    <button class="retry-btn" id="retry-btn" onclick="location.reload()">إعادة المحاولة</button>
-  </div>
 
-  <!-- معلومات المحل -->
-  <div class="box">
-    <div class="contact-pill">📞 فرمان | 0996703144</div>
-    <div class="address">📍 كوباني - شارع المحطة - شمال صيدلية أوصمان / مقابل شاورما حلب</div>
-    <div class="services">
-      <span>📱 برمجة وصيانة موبايل</span>
-      <span>🔓 فك أقفال و FRP</span>
-      <span>🎮 تعديل وألعاب PS4 &amp; PS5</span>
-      <span>💻 سوفت وير وهارد وير</span>
+    <div class="status-bar">
+      إصدار الجهاز المكتشف:
+      <span id="fwDisplay" class="fw-badge">جاري الفحص...</span>
+      &nbsp;|&nbsp;
+      المحدد للتشغيل:
+      <span id="selectedDisplay" class="fw-badge" style="color:#facc15;">غير محدد</span>
     </div>
+
+    <div class="main-actions">
+      <button type="button" class="btn-goldhen" onclick="runGoldHen()">
+        GoldHen
+      </button>
+
+      <a href="cache.html" class="btn-cache">
+        تحميل ملفات الكاش (أوفلاين)
+      </a>
+
+      <div id="actionMsg" class="action-msg">
+        اضغط على زر GoldHen لتفعيل التعديل، أو اختر إصدارك يدوياً من الأسفل.
+      </div>
+    </div>
+
+    <div class="section-title">الإصدارات المدعومة (9.00 - 14.02)</div>
+
+    <div class="grid">
+      <button type="button" class="fw-btn" id="btn-9" onclick="selectFw('9', '9.00 - 9.60')">PS4 9.00 - 9.60</button>
+      <button type="button" class="fw-btn" id="btn-10" onclick="selectFw('10', '10.00 - 11.00')">PS4 10.00 - 11.00</button>
+      <button type="button" class="fw-btn" id="btn-1150" onclick="selectFw('1150', '11.50 - 12.02')">PS4 11.50 - 12.02</button>
+      <button type="button" class="fw-btn" id="btn-1250" onclick="selectFw('1250', '12.50 - 13.00')">PS4 12.50 - 13.00</button>
+      <button type="button" class="fw-btn" id="btn-1302" onclick="selectFw('1302', '13.02 - 13.52')">PS4 13.02 - 13.52</button>
+      <button type="button" class="fw-btn" id="btn-1400" onclick="selectFw('1400', '14.00')">PS4 14.00</button>
+      <button type="button" class="fw-btn" id="btn-1402" onclick="selectFw('1402', '14.02')">PS4 14.02</button>
+    </div>
+
+    <div class="footer">
+      الترا لخدمات الموبايل &bull; كوباني - شارع المحطة
+    </div>
+
   </div>
-</div>
 
-<script>
-  // جسر توافق الأوفلاين: يحول fetch المحلي إلى XHR ليقرأ من الكاش بدون إنترنت
-  const origFetch = window.fetch;
-  window.fetch = function(url, opts) {
-    if (typeof url === "string" && !url.startsWith("http")) {
-      return new Promise(function(resolve, reject) {
-        const xhr = new XMLHttpRequest();
-        xhr.open("GET", url, true);
-        xhr.responseType = "arraybuffer";
-        xhr.onload = function() {
-          if (xhr.status === 200 || xhr.status === 0) {
-            resolve({
-              ok: true,
-              status: 200,
-              arrayBuffer: () => Promise.resolve(xhr.response)
-            });
-          } else {
-            reject(new Error("Offline XHR failed: " + xhr.status));
-          }
-        };
-        xhr.onerror = function() {
-          reject(new Error("Offline XHR network error"));
-        };
-        xhr.send();
-      });
-    }
-    return origFetch.apply(this, arguments);
-  };
-</script>
+  <script>
+    var currentFwKey = "";
+    var isRunning = false;
 
-<script src="exploit10.js"></script>
-<script>
-  const msgEl = document.getElementById("msgs");
-  const fwEl = document.getElementById("fw-info");
-  const progWrap = document.getElementById("prog-wrap");
-  const progBar = document.getElementById("prog-bar");
-  const retryBtn = document.getElementById("retry-btn");
+    var fwFiles = {
+      "9":    "exploit7_9.js",
+      "10":   "exploit10.js",
+      "1150": "1150_1202.js",
+      "1250": "1250_13.js",
+      "1302": "1302_1352.js",
+      "1400": "1400.js",
+      "1402": "1402.js"
+    };
 
-  const ua = navigator.userAgent;
-  const fwMatch = ua.match(/PlayStation 4\/([0-9]+\.[0-9]+)/);
-  const fwVersion = fwMatch ? fwMatch[1] : "Unknown";
-  fwEl.textContent = "System Firmware: " + fwVersion;
+    function selectFw(key, label) {
+      currentFwKey = key;
+      document.getElementById("selectedDisplay").innerHTML = "PS4 " + label;
+      document.getElementById("actionMsg").innerHTML = "تم تحديد إصدار " + label + " — اضغط على GoldHen للبدء.";
 
-  let isCaching = false;
-
-  if (window.applicationCache) {
-    window.applicationCache.addEventListener("downloading", function() {
-      isCaching = true;
-      progWrap.style.display = "block";
-      msgEl.textContent = "[*] جاري حفظ ملفات الأوفلاين...";
-    }, false);
-
-    window.applicationCache.addEventListener("progress", function(e) {
-      if (e.lengthComputable) {
-        const pct = Math.round((e.loaded / e.total) * 100);
-        progBar.style.width = pct + "%";
-        msgEl.textContent = "[*] جاري تحميل الكاش: " + pct + "%";
+      var btns = document.getElementsByClassName("fw-btn");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].className = "fw-btn";
       }
-    }, false);
-
-    window.applicationCache.addEventListener("cached", function() {
-      msgEl.textContent = "[+] تم حفظ الكاش بالكامل! جاري التشغيل...";
-      progBar.style.width = "100%";
-      setTimeout(() => location.reload(), 1200);
-    }, false);
-
-    window.applicationCache.addEventListener("updateready", function() {
-      window.applicationCache.swapCache();
-      msgEl.textContent = "[+] تم تحديث الكاش! جاري إعادة التحميل...";
-      setTimeout(() => location.reload(), 1000);
-    }, false);
-  }
-
-  function startExploit() {
-    if (isCaching) return;
-    try { localStorage.setItem("exploitChain", "lapse"); } catch (_) {}
-
-    if (typeof window.doJb === "function") {
-      window.doJb().catch(function() {
-        retryBtn.style.display = "inline-block";
-      });
-    } else {
-      msgEl.textContent = "[-] خطأ: لم يتم العثور على doJb";
-      retryBtn.style.display = "inline-block";
+      var activeBtn = document.getElementById("btn-" + key);
+      if (activeBtn) {
+        activeBtn.className = "fw-btn selected";
+      }
     }
-  }
 
-  window.addEventListener("load", function() {
-    setTimeout(startExploit, 800);
-  });
-</script>
+    function runGoldHen() {
+      if (isRunning) return;
+      if (!currentFwKey || !fwFiles[currentFwKey]) {
+        document.getElementById("actionMsg").innerHTML = "الرجاء اختيار إصدار الجهاز من الأزرار بالأسفل أولاً.";
+        return;
+      }
+
+      isRunning = true;
+      document.getElementById("actionMsg").innerHTML = "جاري تشغيل GoldHen ... يرجى الانتظار.";
+
+      var script = document.createElement("script");
+      script.src = fwFiles[currentFwKey];
+      script.onerror = function () {
+        isRunning = false;
+        document.getElementById("actionMsg").innerHTML = "تعذّر تحميل الملف: " + fwFiles[currentFwKey];
+      };
+      document.body.appendChild(script);
+    }
+
+    (function () {
+      var ua = navigator.userAgent;
+      var fwEl = document.getElementById("fwDisplay");
+      var match = ua.match(/PlayStation 4[\/\s]+(\d+\.\d+)/i);
+
+      if (!match) {
+        fwEl.innerHTML = "متصفح خارجي";
+        return;
+      }
+
+      var fwStr = match[1];
+      var fwNum = parseFloat(fwStr);
+      fwEl.innerHTML = "PS4 " + fwStr;
+
+      if (fwNum >= 9.00 && fwNum <= 9.60) {
+        selectFw("9", "9.00 - 9.60");
+      } else if (fwNum >= 10.00 && fwNum <= 11.00) {
+        selectFw("10", "10.00 - 11.00");
+      } else if (fwNum >= 11.50 && fwNum <= 12.02) {
+        selectFw("1150", "11.50 - 12.02");
+      } else if (fwNum >= 12.50 && fwNum <= 13.00) {
+        selectFw("1250", "12.50 - 13.00");
+      } else if (fwNum >= 13.02 && fwNum <= 13.52) {
+        selectFw("1302", "13.02 - 13.52");
+      } else if (fwNum === 14.00) {
+        selectFw("1400", "14.00");
+      } else if (fwNum === 14.02) {
+        selectFw("1402", "14.02");
+      } else {
+        document.getElementById("actionMsg").innerHTML = "الإصدار غير ضمن النطاق (9.00 - 14.02).";
+      }
+    })();
+  </script>
 
 </body>
 </html>
