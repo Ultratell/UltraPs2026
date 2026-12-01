@@ -90,12 +90,27 @@
     color: #b8d4ff;
     margin-top: 6px;
   }
-  #log, #msgs {
+  #log {
+    font-size: 15px;
+    font-weight: bold;
+    color: #ff6b6b;
+    margin-top: 6px;
+    min-height: 20px;
+  }
+  #msgs {
     font-size: 16px;
     font-weight: bold;
     color: #ffd400;
     margin-top: 6px;
     min-height: 22px;
+    direction: ltr;
+  }
+  #progress {
+    font-size: 13px;
+    color: #9ec5fe;
+    margin-top: 4px;
+    min-height: 18px;
+    direction: ltr;
   }
   .progress-wrap {
     display: none;
@@ -193,6 +208,7 @@
     <div id="actionMsg">جاهز للتشغيل — اضغط على زر GoldHen</div>
     <div id="log"></div>
     <div id="msgs"></div>
+    <div id="progress"></div>
 
     <div id="progressWrap" class="progress-wrap">
       <div id="progressBar" class="progress-bar">0%</div>
@@ -255,29 +271,62 @@ function runGoldHen() {
 
   document.getElementById("actionMsg").innerHTML = "جاري تشغيل GoldHen ... يرجى الانتظار";
   document.getElementById("log").innerHTML = "";
+  document.getElementById("msgs").innerHTML = "";
+  document.getElementById("progress").innerHTML = "";
 
   window.payload = "payload.bin";
   window.payload_path = "payload.bin";
+  window.doJb = undefined;
+  window.runExploit = undefined;
+  window.go = undefined;
 
   var scriptFile = scriptMap[currentFwKey] || "exploit10.js";
   var s = document.createElement("script");
   s.src = scriptFile;
+
+  s.onload = function() {
+    try {
+      if (typeof window.doJb === "function") {
+        var res = window.doJb();
+        if (res && typeof res.catch === "function") {
+          res.catch(function(err) {
+            var m = err && err.message ? err.message : String(err);
+            if (document.getElementById("msgs").innerHTML === "") {
+              document.getElementById("msgs").innerHTML = "Failed: " + m;
+            }
+          });
+        }
+      } else if (typeof window.runExploit === "function") {
+        window.runExploit();
+      } else if (typeof window.go === "function") {
+        window.go();
+      }
+    } catch (e) {
+      document.getElementById("msgs").innerHTML = "Failed: " + (e && e.message ? e.message : e);
+    }
+  };
+
   s.onerror = function() {
     document.getElementById("log").innerHTML = "خطأ: تعذر تحميل الملف " + scriptFile;
     btn.disabled = false;
     isRunning = false;
   };
+
   document.body.appendChild(s);
 }
 
 function startOfflineCache() {
   var wrap = document.getElementById("progressWrap");
   var bar = document.getElementById("progressBar");
+  var frame = document.getElementById("cacheFrame");
   wrap.style.display = "block";
   bar.style.width = "5%";
   bar.innerHTML = "جاري التحضير...";
   document.getElementById("actionMsg").innerHTML = "جاري تحميل ملفات الكاش للاستخدام بدون إنترنت...";
-  document.getElementById("cacheFrame").src = "cache.html?t=" + new Date().getTime();
+  frame.src = "about:blank";
+  setTimeout(function() {
+    frame.src = "cache.html";
+  }, 50);
 }
 
 window.onCacheProgress = function(percent) {
@@ -299,15 +348,15 @@ function triggerAutoReload() {
   document.getElementById("reloadBanner").style.display = "block";
   setTimeout(function() {
     location.reload();
-  }, 2000);
+  }, 1800);
 }
 
 setInterval(function() {
   if (isReloading) return;
-  var logText = (document.getElementById("log").innerText || "") + " " +
-                (document.getElementById("msgs").innerText || "") + " " +
-                (document.body.innerText || "");
-  if (logText.indexOf("Failed:") !== -1 || logText.indexOf("double free") !== -1) {
+  var statusText = (document.getElementById("log").innerText || "") + " " +
+                   (document.getElementById("msgs").innerText || "") + " " +
+                   (document.getElementById("progress").innerText || "");
+  if (statusText.indexOf("Failed:") !== -1 || statusText.indexOf("reloading...") !== -1) {
     triggerAutoReload();
   }
 }, 400);
@@ -337,7 +386,7 @@ window.alert = function(msg) {
 
   if (fwNum >= 9.00 && fwNum <= 9.60) {
     selectFw("9", "9.00 - 9.60");
-  } else if (fwNum >= 10.00 && fwNum <= 11.00) {
+  } else if (fwNum >= 10.00 && fwNum <= 11.02) {
     selectFw("10", "10.00 - 11.00");
   } else if (fwNum >= 11.50 && fwNum <= 12.02) {
     selectFw("1150", "11.50 - 12.02");
